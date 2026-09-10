@@ -49,6 +49,16 @@ The `ProviderRegistry` (`lib/services/provider_registry.dart`) is a singleton or
 
 ---
 
+## 📦 Upstream Scrapers: MovieBox Provider
+
+Exalere's primary streaming resolver (`lib/services/moviebox_provider.dart` and `lib/services/moviebox_config_service.dart`) is built with inspiration and upstream cryptographic synchronization from **[MovieBox-TUI](https://github.com/mesamirh/MovieBox-TUI)** by [@mesamirh](https://github.com/mesamirh):
+
+* **HMAC-SHA256 Request Signing:** Upstream API endpoints require custom cryptographic request signatures (`X-Client-Token` and `X-Tr-Signature`) generated from alphabetized parameter maps, timestamps, and salt secrets.
+* **Dynamic Host Pool Rotation:** The client dynamically routes traffic across a verified host pool (`api6.aoneroom.com`, `api.inmoviebox.com`, etc.) to circumvent DNS filtering and domain takedowns.
+* **Upstream Synchronization:** Exalere can pull updated vendor host arrays and decryption seeds directly from the upstream repository without requiring client app updates.
+
+---
+
 ## 🗄️ Caching & TMDB Metadata Enrichment
 
 To keep network bandwidth minimal and UI transitions instantaneous:
